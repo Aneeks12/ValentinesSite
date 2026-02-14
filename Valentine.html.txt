@@ -1,0 +1,222 @@
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Valentine Surprise 💖</title>
+
+  <style>
+    body {
+      margin: 0;
+      font-family: Georgia, serif;
+      background: linear-gradient(to bottom, #ffb6c1, #ffe4e9);
+      text-align: center;
+      color: #b3003b;
+      overflow-x: hidden;
+    }
+
+    .screen {
+      display: none;
+      padding: 60px 20px;
+      min-height: 100vh;
+    }
+
+    .active {
+      display: block;
+    }
+
+    h1 {
+      font-size: 3rem;
+      margin-bottom: 15px;
+    }
+
+    button {
+      padding: 12px 25px;
+      font-size: 1.1rem;
+      border: none;
+      border-radius: 25px;
+      background: #ff3366;
+      color: white;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      background: #cc0044;
+    }
+
+    input {
+      padding: 10px;
+      font-size: 1.2rem;
+      border-radius: 10px;
+      border: 2px solid #ff3366;
+      text-align: center;
+      margin-top: 15px;
+    }
+
+    .hint {
+      margin-top: 15px;
+      font-size: 1rem;
+      color: darkred;
+    }
+
+    .gallery img {
+      width: 200px;
+      height: 200px;
+      object-fit: cover;
+      border-radius: 20px;
+      margin: 12px;
+      border: 4px solid white;
+      box-shadow: 0px 4px 12px rgba(0,0,0,0.25);
+      transition: 0.3s;
+    }
+
+    .gallery img:hover {
+      transform: scale(1.1);
+    }
+
+    .letter {
+      max-width: 650px;
+      margin: 30px auto;
+      background: white;
+      padding: 25px;
+      border-radius: 20px;
+      font-size: 1.2rem;
+      line-height: 1.7;
+      box-shadow: 0px 4px 15px rgba(0,0,0,0.2);
+    }
+
+    #loveTimer {
+      font-size: 1.6rem;
+      font-weight: bold;
+      margin-top: 10px;
+    }
+
+    #loveLine {
+      font-size: 1.2rem;
+      color: #b3003b;
+      margin-top: 10px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Screen 1: Cover -->
+  <div class="screen active" id="screen1">
+    <h1>💖 Happy Valentine’s Day Baby 💖</h1>
+    <p>I made something special just for you…</p>
+    <button onclick="goToScreen(2)">Next ➝</button>
+  </div>
+
+  <!-- Screen 2: Passcode -->
+  <div class="screen" id="screen2">
+    <h1>🔒 Enter the Passcode</h1>
+    <p>Only my baby can unlock this 💌</p>
+
+    <input type="password" id="passcode" placeholder="Enter code">
+    <br><br>
+    <button onclick="checkCode()">Unlock 💝</button>
+
+    <p class="hint" id="hintMsg"></p>
+  </div>
+
+  <!-- Screen 3: Surprise -->
+  <div class="screen" id="screen3">
+    <h1>🎉 Welcome to My Heart 🎉</h1>
+
+    <!-- Love Timer -->
+    <h2>💞 Our Love Timeline</h2>
+    <p style="font-size: 1.4rem;">We’ve been together since <b>15 Aug 2025</b></p>
+    <p id="loveTimer"></p>
+    <p id="loveLine">And I still fall for you every single day 💖</p>
+
+    <!-- Photo Gallery -->
+    <h2>📸 Our Memories</h2>
+    <div class="gallery">
+      <!-- Replace these with your photos in same folder -->
+      <img src="pic1.jpg" alt="Us 1">
+      <img src="pic2.jpg" alt="Us 2">
+      <img src="pic3.jpg" alt="Us 3">
+      <img src="pic4.jpg" alt="Us 4">
+    </div>
+
+    <!-- Love Letter -->
+    <h2>💌 Love Letter</h2>
+    <div class="letter">
+      <p>
+        My dearest Appu,<br><br>
+
+        Happy Valentine’s Day baby ❤️<br>
+        I made this little surprise just for you because you mean
+        more to me than I could ever explain.<br><br>
+
+        You are my happiness, my comfort, my favorite person,
+        and the best part of my days.<br><br>
+
+        Every moment with you feels special, and every memory
+        we’ve made together is something I’ll hold close forever.<br><br>
+
+        Thank you for loving me, for being mine, and for being
+        the most beautiful part of my life.<br><br>
+
+        I love you endlessly, Appu 💖<br><br>
+
+        Forever yours,<br>
+        <b>❤️ Anee</b>
+      </p>
+    </div>
+  </div>
+
+  <script>
+    // Screen navigation
+    function goToScreen(num) {
+      document.querySelectorAll(".screen").forEach(s =>
+        s.classList.remove("active")
+      );
+      document.getElementById("screen" + num).classList.add("active");
+    }
+
+    // Passcode check
+    function checkCode() {
+      let code = document.getElementById("passcode").value;
+      let hint = document.getElementById("hintMsg");
+
+      if (code === "1506") {
+        goToScreen(3);
+      } else {
+        hint.innerHTML = "❌ Wrong code! Hint: Independence Day 😉";
+      }
+    }
+
+    // Love Timer (Dating Since Aug 15, 2025)
+    let startDate = new Date("August 15, 2025 00:00:00").getTime();
+
+    let loveCounter = setInterval(function () {
+      let now = new Date().getTime();
+      let distance = now - startDate;
+
+      let days = Math.floor(distance / (1000 * 60 * 60 * 24));
+      let hours = Math.floor(
+        (distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60)
+      );
+      let minutes = Math.floor(
+        (distance % (1000 * 60 * 60)) / (1000 * 60)
+      );
+      let seconds = Math.floor(
+        (distance % (1000 * 60)) / 1000
+      );
+
+      document.getElementById("loveTimer").innerHTML =
+        days + " Days 💖 " +
+        hours + " Hours 💘 " +
+        minutes + " Minutes 💕 " +
+        seconds + " Seconds 💓";
+    }, 1000);
+  </script>
+
+</body>
+</html>
